@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One monochrome ramp, remapped for dark. Red is reserved for live signals:
+   availability, live apps and the traced cable. */
+:root { --paper: 255 255 255; --ink: 10 10 10; --muted: 99 99 99; --line: 229 229 229; --fill: 250 250 250; --edge: 140 140 140; }
+.dark { --paper: 12 12 15; --ink: 244 244 245; --muted: 165 165 173; --line: 42 42 48; --fill: 24 24 27; --edge: 112 112 122; }
+
+@layer base {
+  /* Reserve the scrollbar gutter so locking body scroll for a modal does not
+     shift the fixed header or the page content sideways. */
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; scrollbar-gutter: stable; scrollbar-color: rgb(var(--edge)) transparent; scrollbar-width: thin; }
+  body { @apply m-0 bg-paper font-sans text-[15px] text-ink antialiased; }
+  main:focus { outline: none; }
+  ::selection { @apply bg-ink text-paper; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  textarea { resize: vertical; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  /* One container for every section, so all left and right edges line up. */
+  .page-container { @apply mx-auto w-full max-w-[1040px] px-6 sm:px-10; }
+  .rail-grid { @apply md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-12; }
+  .button-primary { @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-ink bg-ink px-5 py-2 text-sm font-medium text-paper transition-colors duration-200 hover:bg-paper hover:text-ink; }
+  .button-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-edge px-5 py-2 text-sm font-medium transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper; }
+  .icon-button { @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-ink/10; }
+  .quiet-link { @apply inline-flex min-h-11 items-center gap-2 text-sm underline decoration-ink/30 underline-offset-4 transition-colors duration-200 hover:decoration-ink; }
+  .nav-link { @apply flex h-14 items-center text-sm text-muted transition-colors duration-200 hover:text-ink; }
+  .nav-link[aria-current="location"] { @apply text-ink; box-shadow: inset 0 -1px rgb(var(--ink)); }
+  .form-input { @apply block w-full rounded-md border border-edge bg-fill px-3.5 py-2.5 text-base leading-6 transition-colors duration-200 placeholder:text-muted focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink disabled:opacity-60; }
+}
+
+/* A status light: the only colour on the page. */
+.signal { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #e10600; }
+.dark .signal { background: #ff4438; }
+
+.hero-name-wrap { container-type: inline-size; }
+.hero-name { font-size: min(15cqi, 84px); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; white-space: nowrap; }
+.hero-enter > * { animation: settle 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-enter > :nth-child(2) { animation-delay: 70ms; }
+.hero-enter > :nth-child(3) { animation-delay: 140ms; }
+.hero-enter > :nth-child(4) { animation-delay: 210ms; }
+.hero-enter > :nth-child(5) { animation-delay: 280ms; }
+@keyframes settle { from { opacity: 0; transform: translateY(12px); } }
+
+/* Patch panel: projects on the left, technologies on the right. Without
+   colour, each project's cable has its own line pattern. */
+.patch-panel { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(40px, 0.8fr) minmax(min-content, 0.9fr); position: relative; }
+@media (max-width: 374px) {
+  .patch-panel { grid-template-columns: minmax(min-content, 1fr) minmax(20px, 0.5fr) minmax(min-content, 0.9fr); }
+  .patch-panel .patch-item { gap: 8px; }
+  .patch-panel .patch-item span { font-size: 12px; }
+}
+.patch-port { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgb(var(--edge)); background: rgb(var(--paper)); }
+.patch-item, .patch-cable { transition: opacity 200ms; }
+.patch-cable path { fill: none; stroke: rgb(var(--ink)); stroke-width: 2; stroke-linecap: round; transition: stroke 200ms; }
+.patch-cable circle { fill: rgb(var(--ink)); transition: fill 200ms; }
+.patch-cable[data-traced="true"] path { stroke: #e10600; }
+.patch-cable[data-traced="true"] circle { fill: #e10600; }
+.dark .patch-cable[data-traced="true"] path { stroke: #ff4438; }
+.dark .patch-cable[data-traced="true"] circle { fill: #ff4438; }
+
+/* Screenshots sit in the monochrome page, and show colour on interaction.
+   Touch screens have no hover, so they always get colour. */
+.project-shot { transition: filter 400ms, transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+  .project-shot { filter: grayscale(1); }
+  .project-card:hover .project-shot, .project-card:focus-within .project-shot { filter: none; transform: scale(1.02); }
+}
+
+/* Disable only elements that actually transition. Avoid restyling every SVG
+   path and text descendant just to capture a theme snapshot. */
+html.theme-transitioning :is(
+  [class*="transition"], button, a, .project-card,
+  .form-input, .patch-cable
+) {
+  transition: none !important;
+}
+
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition-property: background-color, color, border-color, fill, stroke !important;
+  transition-duration: 400ms !important;
+  transition-timing-function: ease-in-out !important;
+  transition-delay: 0s !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(theme-reveal) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Keep the old snapshot fixed; scale a circular container over it. */
+::view-transition-group(root) { animation: none; z-index: 1; }
+::view-transition-image-pair(root) { isolation: isolate; }
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-group(theme-reveal) {
+  animation: none;
+  z-index: 2;
+  clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
+  transform-origin: var(--theme-reveal-x) var(--theme-reveal-y);
+  will-change: transform;
+}
+::view-transition-image-pair(theme-reveal) {
+  isolation: isolate;
+  transform-origin: var(--theme-reveal-x) var(--theme-reveal-y);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html:not(.theme-fading) *,
+  html:not(.theme-fading) *::before,
+  html:not(.theme-fading) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: none !important;
+  }
+}

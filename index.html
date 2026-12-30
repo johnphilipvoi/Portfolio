@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/images/profile.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="John Philip Voi G. Dalangin — frontend developer and IT support. Explore selected projects and get in touch." />
+    <meta name="author" content="John Philip Voi G. Dalangin" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="John Philip Voi G. Dalangin — Frontend Developer & IT Support" />
+    <meta property="og:description" content="Frontend development, user-friendly web experiences, and practical IT support." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="John Philip Voi G. Dalangin" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="John Philip Voi G. Dalangin — Frontend Developer & IT Support" />
+    <meta name="twitter:description" content="Frontend development, user-friendly web experiences, and practical IT support." />
+    <title>John Philip Voi G. Dalangin — Frontend Developer & IT Support</title>
+    <style>html { background: #fff; color-scheme: light; } html.dark { background: #0c0c0f; color-scheme: dark; }</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "John Philip Voi G. Dalangin",
+        "jobTitle": "Frontend Developer & IT Support",
+        "description": "Frontend developer and IT support professional building responsive, user-friendly web interfaces and helping people resolve everyday technical issues.",
+        "email": "mailto:johnphilipvoi@gmail.com",
+        "telephone": "+639933194079",
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Node.js", "PHP", "MySQL", "IT support"]
+      }
+    </script>
+    <script>
+      // Apply before the first paint to avoid a light-theme flash.
+      try {
+        const saved = localStorage.getItem('portfolio-theme');
+        const dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {
+        document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      document.documentElement.style.colorScheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

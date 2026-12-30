@@ -1,0 +1,134 @@
+/* Résumé document: screen preview on /resume.html, the preview modal, and the
+   printed A4 PDF. Keep the markup linear and heading-based so the PDF stays
+   easy to parse. All typography is scoped to .resume-sheet. */
+:root {
+  --resume-red: #e10600;
+  --resume-ink: #000;
+  --resume-muted: #333;
+  --resume-line: #000;
+}
+
+* { box-sizing: border-box; }
+img { display: block; max-width: 100%; }
+
+body.resume-page { margin: 0; background: #ebebee; }
+
+.resume-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: min(100%, 860px); margin: 20px auto; padding: 0 20px;
+  font-size: 12px;
+}
+.resume-controls div { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.resume-controls a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: none; }
+.resume-controls .resume-download {
+  border-radius: 6px; background: var(--resume-red); color: #fff;
+  padding: 10px 16px; font-weight: 600;
+}
+.resume-controls button {
+  min-height: 44px; border: 1px solid #cfcfd4; border-radius: 6px; background: #fff;
+  color: var(--resume-ink); padding: 10px 16px; cursor: pointer; font: inherit;
+}
+.resume-controls a:focus-visible,
+.resume-controls button:focus-visible { outline: 2px solid var(--resume-red); outline-offset: 4px; }
+
+/* The paper */
+.resume-sheet {
+  width: min(100%, 860px);
+  margin: 0 auto 32px;
+  padding: 40px 46px 42px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.12);
+  color: var(--resume-ink);
+  font-family: Calibri, Carlito, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+.resume-sheet a { color: inherit; text-decoration: none; }
+.resume-sheet a:focus-visible { outline: 2px solid var(--resume-red); outline-offset: 3px; }
+
+/* Header */
+.resume-header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+}
+.resume-identity h1 {
+  margin: 0;
+  font-size: 15pt; font-weight: 700; line-height: 1.1; letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.headline {
+  margin: 6px 0 0;
+  font-size: 10.5pt; font-weight: 700; line-height: 1.2;
+}
+.contact {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px;
+  margin: 5px 0 0;
+  color: var(--resume-ink); font-size: 9pt;
+}
+.contact span[aria-hidden] { color: #777; }
+.resume-photo {
+  flex: none;
+  width: 24mm; height: 26mm;
+  border: 1px solid var(--resume-line);
+  object-fit: cover;
+}
+
+/* Sections */
+.resume-section { margin-top: 15px; }
+.resume-section h2 {
+  margin: 0 0 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--resume-line);
+  font-size: 12pt; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase;
+}
+.summary {
+  margin: 0;
+  font-size: 9.6pt; line-height: 1.38; text-align: justify;
+}
+
+.skill-list { margin: 0; padding-left: 16px; list-style: disc outside; }
+.skill-list li { margin: 2px 0; font-size: 9.4pt; line-height: 1.4; }
+.skill-list li::marker { color: var(--resume-ink); }
+.skill-list strong { font-weight: 700; }
+
+.resume-sheet article { margin-top: 9px; break-inside: avoid; }
+.resume-sheet article:first-of-type { margin-top: 0; }
+.entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.entry-head h3 { margin: 0; font-size: 10pt; font-weight: 700; line-height: 1.25; }
+.entry-meta { flex: none; font-size: 9.5pt; font-weight: 700; color: var(--resume-ink); }
+.detail { margin: 1px 0 0; font-size: 9.2pt; line-height: 1.4; color: var(--resume-ink); }
+.detail strong { font-weight: 700; }
+.resume-sheet article ul { margin: 3px 0 0; padding-left: 26px; list-style: disc outside; }
+.resume-sheet article li { margin: 2px 0; font-size: 9.2pt; line-height: 1.38; color: var(--resume-ink); }
+.resume-sheet article li::marker { color: var(--resume-ink); }
+.resume-sheet article li strong { font-weight: 700; }
+
+.edu-qualification { text-transform: uppercase; }
+.edu-institution { margin: 3px 0 0; font-size: 9.6pt; font-weight: 700; text-transform: uppercase; }
+
+/* Modal paper: same document, sized for the dialog. */
+.resume-sheet--modal {
+  width: 100%; max-width: 740px;
+  margin: 0 auto;
+  padding: 32px 36px 34px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+}
+
+@page { size: A4; margin: 12mm 14mm; }
+
+@media (max-width: 600px) {
+  .resume-sheet { padding: 26px 20px; }
+  .resume-sheet--modal { padding: 22px 18px 24px; }
+  .resume-controls { flex-wrap: wrap; }
+  .resume-identity h1 { font-size: 13pt; }
+  .resume-photo { width: 20mm; height: 22mm; }
+  .contact { gap: 2px 6px; }
+  .resume-section h2 { font-size: 11pt; }
+}
+
+@media print {
+  body.resume-page { background: #fff; }
+  .resume-controls { display: none; }
+  .resume-sheet { width: auto; margin: 0; padding: 0; box-shadow: none; }
+}
